@@ -1,0 +1,11 @@
+C:\Users\CLAY\WorkoutApp\WorkoutApp.Models\bin\Debug\net10.0\WorkoutApp.Models.deps.json
+C:\Users\CLAY\WorkoutApp\WorkoutApp.Models\bin\Debug\net10.0\WorkoutApp.Models.dll
+C:\Users\CLAY\WorkoutApp\WorkoutApp.Models\bin\Debug\net10.0\WorkoutApp.Models.pdb
+C:\Users\CLAY\WorkoutApp\WorkoutApp.Models\obj\Debug\net10.0\WorkoutApp.Models.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\CLAY\WorkoutApp\WorkoutApp.Models\obj\Debug\net10.0\WorkoutApp.Models.AssemblyInfoInputs.cache
+C:\Users\CLAY\WorkoutApp\WorkoutApp.Models\obj\Debug\net10.0\WorkoutApp.Models.AssemblyInfo.cs
+C:\Users\CLAY\WorkoutApp\WorkoutApp.Models\obj\Debug\net10.0\WorkoutApp.Models.csproj.CoreCompileInputs.cache
+C:\Users\CLAY\WorkoutApp\WorkoutApp.Models\obj\Debug\net10.0\WorkoutApp.Models.dll
+C:\Users\CLAY\WorkoutApp\WorkoutApp.Models\obj\Debug\net10.0\refint\WorkoutApp.Models.dll
+C:\Users\CLAY\WorkoutApp\WorkoutApp.Models\obj\Debug\net10.0\WorkoutApp.Models.pdb
+C:\Users\CLAY\WorkoutApp\WorkoutApp.Models\obj\Debug\net10.0\ref\WorkoutApp.Models.dll

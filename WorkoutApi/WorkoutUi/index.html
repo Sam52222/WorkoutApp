@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренировки | Fitness Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f0f4f8 0%, #e6edf4 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            color: #1a2c3e;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .header h1 {
+            font-size: 2.7rem;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1::before {
+            content: "🏋️";
+            font-size: 2.5rem;
+            background: none;
+            background-clip: unset;
+            -webkit-background-clip: unset;
+            color: #2b4c7c;
+        }
+
+        .sub {
+            color: #4a627a;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .add-card {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            padding: 1.8rem 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .form-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            flex: 1 1 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #2c5a7a;
+        }
+
+        input, textarea, select {
+            padding: 10px 14px;
+            border-radius: 20px;
+            border: 1px solid #cbdbe0;
+            background: #fefefe;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        }
+
+        button {
+            background: #1e5a8a;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 10px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #0f3e5e;
+            transform: translateY(-2px);
+        }
+
+        .btn-add {
+            background: #0f5c3e;
+            padding: 12px 28px;
+            font-size: 1rem;
+        }
+
+        .btn-add:hover {
+            background: #0a4530;
+        }
+
+        .workouts-section {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 1.2rem 1rem;
+            background: #f8fafc;
+            color: #1e3a5f;
+            font-weight: 700;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 1rem 1rem;
+            border-bottom: 1px solid #eef2f6;
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background-color: #fafcff;
+        }
+
+        .status-select {
+            padding: 6px 10px;
+            border-radius: 40px;
+            font-weight: 500;
+            background: white;
+            border: 1px solid #cbdbe0;
+        }
+
+        .delete-btn {
+            background: none;
+            color: #b91c1c;
+            box-shadow: none;
+            font-size: 1.3rem;
+            padding: 4px 12px;
+        }
+
+        .delete-btn:hover {
+            background: #fee2e2;
+            color: #991b1b;
+            transform: none;
+        }
+
+        .empty-row td {
+            text-align: center;
+            padding: 2rem;
+            color: #6b7a8a;
+            font-style: italic;
+        }
+
+        @media (max-width: 780px) {
+            body { padding: 1rem; }
+            .form-grid { flex-direction: column; }
+            .form-group { width: 100%; }
+            th, td { padding: 0.7rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Система учёта тренировок</h1>
+        <div class="sub">Планируй, отслеживай, достигай целей</div>
+    </div>
+<div class="auth-card" style="background: white; border-radius: 20px; padding: 1rem 2rem; margin-bottom: 1rem;">
+    <label style="font-weight: 600;">Ваше имя: </label>
+    <input type="text" id="authName" placeholder="Введите ваше имя">
+    <button id="loginBtn">Войти</button>
+    <span id="currentUserDisplay" style="margin-left: 1rem; color: #2c5a7a;"></span>
+</div>
+    <div class="add-card">
+        <h3 style="margin-bottom: 1.2rem;">➕ Новая тренировка</h3>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Название *</label>
+                <input type="text" id="name" placeholder="Например: Утренняя пробежка">
+            </div>
+            <div class="form-group">
+                <label>Пользователь *</label>
+                <input type="text" id="userName" placeholder="Имя">
+            </div>
+            <div class="form-group">
+                <label>Дата и время *</label>
+                <input type="datetime-local" id="scheduledDate">
+            </div>
+            <div class="form-group">
+                <label>Интенсивность</label>
+                <select id="intensity">
+                    <option value="Low">🟢 Низкая</option>
+                    <option value="Medium" selected>🟡 Средняя</option>
+                    <option value="High">🔴 Высокая</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Описание</label>
+                <textarea id="description" rows="1" placeholder="Доп. детали..."></textarea>
+            </div>
+            <div class="form-group">
+                <button class="btn-add" id="createBtn">➕ Добавить тренировку</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="workouts-section">
+        <table id="workoutsTable">
+            <thead>
+                <tr><th>Название</th><th>Пользователь</th><th>Дата</th><th>Статус</th><th>Интенсивность</th><th style="width:80px">Действие</th></tr>
+            </thead>
+            <tbody id="workoutsList">
+                <tr class="empty-row"><td colspan="6">Загрузка тренировок...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
